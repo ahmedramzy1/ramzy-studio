@@ -153,7 +153,7 @@ export default function VideoView(props: NodeViewProps) {
             aspectRatio: "16 / 9",
             minWidth: 0,
             background: "#0F0F0F",
-            outline: dropActive ? "2px solid #3B5BFF" : undefined,
+            outline: dropActive ? "2px solid var(--ion-border-focus, #3B5BFF)" : undefined,
             outlineOffset: dropActive ? 4 : undefined,
             borderRadius: "var(--ramzy-radius-bordered, 8px)",
           }}

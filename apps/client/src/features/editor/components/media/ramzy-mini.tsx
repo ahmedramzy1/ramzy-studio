@@ -193,7 +193,7 @@ export default function RamzyMini({
         <RamzyVolumeControl value={volume} muted={muted} mode={mode} alwaysVisible sliderWidth={78} onChange={onVolumeChange} onToggleMute={onToggleMute} style={{ maxWidth: 126 }} />
         <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
           <button type="button" aria-label="Previous track" disabled={!hasPrevious} onClick={() => hasPrevious && onPrevious?.()} style={{ ...iconButton, opacity: hasPrevious ? 1 : 0.28, cursor: hasPrevious ? "pointer" : "default" }}><TransportIcon name="previous" size={18} /></button>
-          <button type="button" aria-label={playing ? "Pause" : "Play"} onClick={onTogglePlayback} style={{ ...iconButton, width: 46, height: 46, background: SIGNAL, color: "#fff", boxShadow: "0 6px 18px rgba(59,91,255,.24)" }}><TransportIcon name={playing ? "pause" : "play"} size={22} /></button>
+          <button type="button" aria-label={playing ? "Pause" : "Play"} onClick={onTogglePlayback} style={{ ...iconButton, width: 46, height: 46, background: SIGNAL, color: "#fff", boxShadow: "0 6px 18px color-mix(in srgb, var(--ion-signal-solid, #3B5BFF) 24%, transparent)" }}><TransportIcon name={playing ? "pause" : "play"} size={22} /></button>
           <button type="button" aria-label="Next track" disabled={!hasNext} onClick={() => hasNext && onNext?.()} style={{ ...iconButton, opacity: hasNext ? 1 : 0.28, cursor: hasNext ? "pointer" : "default" }}><TransportIcon name="next" size={18} /></button>
         </div>
         <div style={{ fontFamily: FONT.mono, fontSize: 11, color: c.textTertiary, textAlign: "right", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{formatTime(currentTime)} / {formatTime(duration)}</div>

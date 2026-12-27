@@ -299,7 +299,7 @@ export function VideoMenu({ editor }: EditorMenuProps) {
       {isEditingAlt ? (
         altTextPanel
       ) : captionEditing ? (
-        <Paper withBorder shadow="md" radius={6} p="sm" w={340}>
+        <Paper className="ramzy-menu-surface" withBorder shadow="md" radius={6} p="sm" w={340}>
           <Text size="sm" fw={600} mb={2}>
             {t("Video caption")}
           </Text>

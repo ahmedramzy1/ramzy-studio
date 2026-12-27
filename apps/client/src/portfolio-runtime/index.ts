@@ -1,5 +1,6 @@
 import "@/features/editor/styles/index.css";
 import "@/features/editor/styles/portfolio-embedded.css";
+import "./ramz.css";
 
 export {
   RamzyStudioPortfolioEditor,

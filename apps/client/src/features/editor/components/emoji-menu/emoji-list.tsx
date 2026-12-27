@@ -180,6 +180,7 @@ function EmojiList({
   return (
     <Paper
       id="emoji-command"
+      className="ramzy-menu-surface"
       p={0}
       shadow="md"
       withBorder

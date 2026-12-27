@@ -106,7 +106,7 @@ export const EditorLinkMenu: FC<EditorLinkMenuProps> = ({ editor }) => {
       }}
       style={{ zIndex: 198, position: "relative" }}
     >
-      <Paper ref={containerRef} w={320} p="sm" shadow="md" radius={6} withBorder>
+      <Paper className="ramzy-menu-surface" ref={containerRef} w={320} p="sm" shadow="md" radius={6} withBorder>
         <LinkEditorPanel onSetLink={onSetLink} />
       </Paper>
     </BubbleMenu>

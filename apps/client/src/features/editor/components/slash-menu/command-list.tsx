@@ -204,6 +204,7 @@ const CommandList = forwardRef<CommandListHandle, CommandListProps>(
     return flatItems.length > 0 ? (
       <Paper
         id="slash-command"
+        className="ramzy-menu-surface"
         shadow="md"
         p="xs"
         withBorder
@@ -250,7 +251,7 @@ const CommandList = forwardRef<CommandListHandle, CommandListProps>(
                         aria-selected={itemIndex === selectedIndex}
                         aria-disabled={disabled}
                         onClick={() => selectItem(itemIndex)}
-                        className={clsx(classes.menuBtn, {
+                        className={clsx("ramzy-menu-option", classes.menuBtn, {
                           [classes.selectedItem]: itemIndex === selectedIndex,
                           [classes.gatedItem]: disabled,
                         })}

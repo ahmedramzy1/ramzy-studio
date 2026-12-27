@@ -177,7 +177,7 @@ export default function AudioView(props: NodeViewProps) {
         ref={activationRef}
         className={`${classes.audioWrapper} ${!safeSrc && placeholder ? classes.skeleton : ""}`}
         style={{
-          outline: dropActive ? "2px solid #3B5BFF" : undefined,
+          outline: dropActive ? "2px solid var(--ion-border-focus, #3B5BFF)" : undefined,
           outlineOffset: dropActive ? 4 : undefined,
           borderRadius: dropActive ? "var(--ramzy-radius-bordered, 8px)" : undefined,
         }}

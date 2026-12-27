@@ -6,7 +6,10 @@ import { ThemeAwareColor } from "../extensions/theme-aware-color";
 import { editorTextColors, renderedTextColor } from "./editor-colors";
 import { dsTheme } from "../components/media/v8-media-tokens";
 
-function luminance(hex: string) {
+// A token reads the host's value first. These are the editor's own values.
+const own = (value: string) => value.match(/^var\(--ion-[\w-]+, (.+)\)$/)?.[1] ?? value;
+function luminance(value: string) {
+  const hex = own(value);
   const rgb = hex.slice(1).match(/../g)!.map(n => parseInt(n, 16) / 255).map(n => n <= .04045 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4);
   return rgb[0] * .2126 + rgb[1] * .7152 + rgb[2] * .0722;
 }
