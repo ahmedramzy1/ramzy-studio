@@ -4,13 +4,13 @@
   overflow-x: auto;
   max-width: 100vw;
   width: fit-content;
-  box-shadow: 0 4px 12px light-dark(#cfcfcf, #0f0f0f);
-  border-radius: 6px;
+  box-shadow: var(--ion-elevation-2, 0 4px 12px light-dark(#cfcfcf, #0f0f0f));
+  border-radius: var(--ion-shape-surface, 6px);
   border: 1px solid
     light-dark(var(--mantine-color-gray-3), var(--mantine-color-gray-8));
-  background-color: light-dark(
-    var(--mantine-color-white),
-    var(--mantine-color-dark-6)
+  background-color: var(
+    --ion-bg-raised,
+    light-dark(var(--mantine-color-white), var(--mantine-color-dark-6))
   );
 
   > * {
@@ -45,7 +45,7 @@
   padding-left: rem(8);
   padding-right: rem(4);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--ion-shape-control, 6px);
 }
 
 .buttonSeparator {

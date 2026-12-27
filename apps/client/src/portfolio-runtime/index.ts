@@ -1,8 +1,10 @@
 import "@/features/editor/styles/index.css";
 import "@/features/editor/styles/portfolio-embedded.css";
+import "./ramz.css";
 
 export {
   RamzyStudioPortfolioEditor,
+  type RamzyStudioPortfolioHeaderActions,
   type RamzyStudioPortfolioEditorProps,
 } from "@/portfolio-runtime/portfolio-editor-with-history";
 

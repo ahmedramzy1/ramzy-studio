@@ -97,7 +97,7 @@ export function TableSizePicker({
   );
 
   return (
-    <Paper shadow="md" p="sm" withBorder w={270}>
+    <Paper className="ramzy-menu-surface" shadow="md" p="sm" withBorder w={270}>
       <div
         ref={pickerRef}
         tabIndex={0}

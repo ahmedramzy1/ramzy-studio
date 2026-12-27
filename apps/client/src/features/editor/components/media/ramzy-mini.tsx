@@ -133,7 +133,7 @@ export default function RamzyMini({
         boxSizing: "border-box",
         padding: 12,
         border: `1px solid ${c.borderDefault}`,
-        borderRadius: 14,
+        borderRadius: "var(--ramzy-radius-bordered, 8px)",
         background: mode === "light" ? "rgba(255,255,255,.96)" : "rgba(28,28,27,.96)",
         backdropFilter: "blur(20px)",
         boxShadow: floating ? "0 18px 55px rgba(0,0,0,.22)" : "none",
@@ -142,7 +142,7 @@ export default function RamzyMini({
       }}
     >
       <div style={{ display: "grid", gridTemplateColumns: "58px minmax(0,1fr) auto", gap: 12, alignItems: "center" }}>
-        <button type="button" aria-label="Return to full audio player" onClick={onReturn} style={{ width: 58, height: 58, padding: 0, border: 0, borderRadius: 9, overflow: "hidden", background: c.bgSubtle, cursor: onReturn ? "pointer" : "default", display: "grid", placeItems: "center", color: c.textTertiary }}>
+        <button type="button" aria-label="Return to full audio player" onClick={onReturn} style={{ width: 58, height: 58, padding: 0, border: 0, borderRadius: "var(--ramzy-radius-bordered, 8px)", overflow: "hidden", background: c.bgSubtle, cursor: onReturn ? "pointer" : "default", display: "grid", placeItems: "center", color: c.textTertiary }}>
           {artwork ? <img src={artwork} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} /> : <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V6l9-2v12M9 10l9-2M6.5 20A2.5 2.5 0 1 0 6.5 15a2.5 2.5 0 0 0 0 5Zm9-2A2.5 2.5 0 1 0 15.5 13a2.5 2.5 0 0 0 0 5Z" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>}
         </button>
         <button type="button" onClick={onReturn} style={{ minWidth: 0, textAlign: "left", padding: 0, border: 0, background: "transparent", cursor: onReturn ? "pointer" : "default" }}>
@@ -193,7 +193,7 @@ export default function RamzyMini({
         <RamzyVolumeControl value={volume} muted={muted} mode={mode} alwaysVisible sliderWidth={78} onChange={onVolumeChange} onToggleMute={onToggleMute} style={{ maxWidth: 126 }} />
         <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
           <button type="button" aria-label="Previous track" disabled={!hasPrevious} onClick={() => hasPrevious && onPrevious?.()} style={{ ...iconButton, opacity: hasPrevious ? 1 : 0.28, cursor: hasPrevious ? "pointer" : "default" }}><TransportIcon name="previous" size={18} /></button>
-          <button type="button" aria-label={playing ? "Pause" : "Play"} onClick={onTogglePlayback} style={{ ...iconButton, width: 46, height: 46, background: SIGNAL, color: "#fff", boxShadow: "0 6px 18px rgba(59,91,255,.24)" }}><TransportIcon name={playing ? "pause" : "play"} size={22} /></button>
+          <button type="button" aria-label={playing ? "Pause" : "Play"} onClick={onTogglePlayback} style={{ ...iconButton, width: 46, height: 46, background: SIGNAL, color: "#fff", boxShadow: "0 6px 18px color-mix(in srgb, var(--ion-signal-solid, #3B5BFF) 24%, transparent)" }}><TransportIcon name={playing ? "pause" : "play"} size={22} /></button>
           <button type="button" aria-label="Next track" disabled={!hasNext} onClick={() => hasNext && onNext?.()} style={{ ...iconButton, opacity: hasNext ? 1 : 0.28, cursor: hasNext ? "pointer" : "default" }}><TransportIcon name="next" size={18} /></button>
         </div>
         <div style={{ fontFamily: FONT.mono, fontSize: 11, color: c.textTertiary, textAlign: "right", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{formatTime(currentTime)} / {formatTime(duration)}</div>

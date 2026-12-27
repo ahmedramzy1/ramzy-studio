@@ -312,7 +312,7 @@ const MentionList = forwardRef<any, MentionListProps>((props, ref) => {
 
   if (renderItems.length === 0) {
     return (
-      <Paper id="mention" shadow="md" py="xs" withBorder radius="md">
+      <Paper id="mention" className="ramzy-menu-surface" shadow="md" py="xs" withBorder radius="md">
         <VisuallyHidden role="status" aria-live="polite" aria-atomic="true">
           {countAnnouncement}
         </VisuallyHidden>
@@ -334,6 +334,7 @@ const MentionList = forwardRef<any, MentionListProps>((props, ref) => {
   return (
     <Paper
       id="mention"
+      className="ramzy-menu-surface"
       shadow="md"
       withBorder
       radius="md"

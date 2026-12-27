@@ -94,6 +94,7 @@ export function useAltTextControl({
 
   const panel = showInput ? (
     <Paper
+      className="ramzy-menu-surface"
       withBorder
       shadow="md"
       radius={6}
