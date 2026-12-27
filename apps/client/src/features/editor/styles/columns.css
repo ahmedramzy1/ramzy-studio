@@ -116,7 +116,7 @@ div[data-type="columns"][data-layout="three_with_sidebars"]
     var(--mantine-color-body, #fff) 88%,
     transparent
   );
-  box-shadow: 0 10px 28px rgb(0 0 0 / 16%);
+  box-shadow: var(--ion-elevation-3, 0 10px 28px rgb(0 0 0 / 16%));
   opacity: 0.72;
   transform: rotate(-1.5deg) translateY(-2px);
   transform-origin: 16% 12%;
@@ -535,14 +535,13 @@ body.ramzy-portfolio-dnd-active .prosemirror-dropcursor-inline {
   position: fixed;
   z-index: 9999;
   padding: 4px 8px;
-  border: 1px solid rgb(0 0 0 / 9%);
-  border-radius: 6px;
-  background: var(--mantine-color-body, #fff);
-  box-shadow: 0 4px 14px rgb(0 0 0 / 12%);
+  border: 1px solid var(--ion-border-default, rgb(0 0 0 / 9%));
+  border-radius: var(--ion-radius-md, 6px);
+  background: var(--ion-bg-raised, var(--mantine-color-body, #fff));
+  box-shadow: var(--ion-elevation-2, 0 4px 14px rgb(0 0 0 / 12%));
   color: var(--mantine-color-text, #202124);
   font:
-    600 11px/1.2 system-ui,
-    sans-serif;
+    500 11px/1.2 var(--mantine-font-family, system-ui, sans-serif);
   pointer-events: none;
 }
 

@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Editor, JSONContent } from "@tiptap/core";
+import { IconX } from "@tabler/icons-react";
 import {
   RamzyStudioPortfolioEditor as BasePortfolioEditor,
   type RamzyPortfolioSaveState,
@@ -311,6 +312,7 @@ export function RamzyStudioPortfolioEditor(
           role="dialog"
           aria-modal="true"
           aria-label="Studio page history"
+          className="ramzy-history-scrim"
           style={{
             position: "fixed",
             inset: 0,
@@ -318,7 +320,6 @@ export function RamzyStudioPortfolioEditor(
             display: "grid",
             placeItems: "center",
             padding: 24,
-            background: "rgba(0, 0, 0, 0.58)",
           }}
           onMouseDown={(event) => {
             if (event.target === event.currentTarget && !restoring) {
@@ -327,17 +328,13 @@ export function RamzyStudioPortfolioEditor(
           }}
         >
           <div
+            className="ramzy-history"
             style={{
               width: "min(920px, calc(100vw - 48px))",
               maxHeight: "min(720px, calc(100vh - 48px))",
               overflow: "hidden",
               display: "grid",
               gridTemplateRows: "auto minmax(0, 1fr) auto",
-              border: "1px solid var(--mantine-color-default-border)",
-              borderRadius: 12,
-              background: "var(--mantine-color-body)",
-              color: "var(--mantine-color-text)",
-              boxShadow: "0 24px 80px rgba(0,0,0,.32)",
             }}
           >
             <div
@@ -351,8 +348,8 @@ export function RamzyStudioPortfolioEditor(
               }}
             >
               <div>
-                <div style={{ fontWeight: 600, fontSize: 15 }}>Studio History</div>
-                <div style={{ marginTop: 2, opacity: 0.62, fontSize: 12 }}>
+                <div className="ramzy-history-title">Studio History</div>
+                <div className="ramzy-history-muted">
                   Select a saved version, verify its content, then restore it to BUILD.
                 </div>
               </div>
@@ -361,17 +358,10 @@ export function RamzyStudioPortfolioEditor(
                 disabled={restoring}
                 onClick={() => setHistoryOpen(false)}
                 aria-label="Close history"
-                style={{
-                  border: 0,
-                  background: "transparent",
-                  color: "inherit",
-                  cursor: restoring ? "not-allowed" : "pointer",
-                  fontSize: 22,
-                  lineHeight: 1,
-                  opacity: restoring ? 0.4 : 1,
-                }}
+                className="ramzy-history-button"
+                data-quiet
               >
-                ×
+                <IconX size={18} aria-hidden="true" />
               </button>
             </div>
 
@@ -391,11 +381,11 @@ export function RamzyStudioPortfolioEditor(
                 }}
               >
                 {historyLoading && historyItems.length === 0 ? (
-                  <div style={{ padding: 12, opacity: 0.65, fontSize: 13 }}>
+                  <div className="ramzy-history-muted" style={{ padding: 12 }}>
                     Loading history…
                   </div>
                 ) : historyItems.length === 0 ? (
-                  <div style={{ padding: 12, opacity: 0.65, fontSize: 13 }}>
+                  <div className="ramzy-history-muted" style={{ padding: 12 }}>
                     No saved history versions yet.
                   </div>
                 ) : (
@@ -407,27 +397,13 @@ export function RamzyStudioPortfolioEditor(
                         type="button"
                         disabled={restoring}
                         onClick={() => loadHistoryDetail(item.id)}
-                        style={{
-                          width: "100%",
-                          display: "block",
-                          textAlign: "left",
-                          border: active
-                            ? "1px solid var(--mantine-primary-color-filled)"
-                            : "1px solid transparent",
-                          borderRadius: 8,
-                          background: active
-                            ? "var(--mantine-color-default-hover)"
-                            : "transparent",
-                          color: "inherit",
-                          padding: "10px 11px",
-                          cursor: restoring ? "not-allowed" : "pointer",
-                          opacity: restoring ? 0.65 : 1,
-                        }}
+                        aria-current={active}
+                        className="ramzy-history-item"
                       >
-                        <div style={{ fontSize: 12, fontWeight: 600 }}>
+                        <div style={{ fontSize: 14, fontWeight: 500 }}>
                           {new Date(item.createdAt).toLocaleString()}
                         </div>
-                        <div style={{ marginTop: 3, opacity: 0.6, fontSize: 11 }}>
+                        <div className="ramzy-history-muted">
                           Version {item.version}
                           {item.lastUpdatedBy?.name
                             ? ` · ${item.lastUpdatedBy.name}`
@@ -445,27 +421,27 @@ export function RamzyStudioPortfolioEditor(
                     {historyError}
                   </div>
                 ) : detailLoading ? (
-                  <div style={{ opacity: 0.65, fontSize: 13 }}>
+                  <div className="ramzy-history-muted">
                     Loading version…
                   </div>
                 ) : selectedHistory ? (
                   <>
-                    <div style={{ fontSize: 12, opacity: 0.58, marginBottom: 8 }}>
+                    <div className="ramzy-history-muted" style={{ marginBottom: 8 }}>
                       Saved {new Date(selectedHistory.createdAt).toLocaleString()}
                     </div>
                     <div
+                      className={selectedPreview ? undefined : "ramzy-history-muted"}
                       style={{
                         whiteSpace: "pre-wrap",
                         fontSize: 14,
                         lineHeight: 1.65,
-                        opacity: selectedPreview ? 0.9 : 0.58,
                       }}
                     >
                       {selectedPreview || "This version contains no readable text preview."}
                     </div>
                   </>
                 ) : (
-                  <div style={{ opacity: 0.65, fontSize: 13 }}>
+                  <div className="ramzy-history-muted">
                     Select a history version to inspect it.
                   </div>
                 )}
@@ -482,7 +458,7 @@ export function RamzyStudioPortfolioEditor(
                 borderTop: "1px solid var(--mantine-color-default-border)",
               }}
             >
-              <div style={{ fontSize: 12, opacity: 0.66 }}>
+              <div className="ramzy-history-muted">
                 {!editorReady
                   ? "Restore is disabled until BUILD has a live editable Studio instance."
                   : restoring
@@ -494,15 +470,7 @@ export function RamzyStudioPortfolioEditor(
                   type="button"
                   disabled={restoring}
                   onClick={() => setHistoryOpen(false)}
-                  style={{
-                    border: "1px solid var(--mantine-color-default-border)",
-                    borderRadius: 7,
-                    background: "transparent",
-                    color: "inherit",
-                    padding: "7px 12px",
-                    cursor: restoring ? "not-allowed" : "pointer",
-                    opacity: restoring ? 0.5 : 1,
-                  }}
+                  className="ramzy-history-button"
                 >
                   Cancel
                 </button>
@@ -510,15 +478,8 @@ export function RamzyStudioPortfolioEditor(
                   type="button"
                   disabled={restoreDisabled}
                   onClick={restoreSelected}
-                  style={{
-                    border: 0,
-                    borderRadius: 7,
-                    background: "var(--mantine-primary-color-filled)",
-                    color: "var(--mantine-color-white)",
-                    padding: "7px 12px",
-                    cursor: restoreDisabled ? "not-allowed" : "pointer",
-                    opacity: restoreDisabled ? 0.5 : 1,
-                  }}
+                  className="ramzy-history-button"
+                  data-primary
                 >
                   {restoring
                     ? "Restoring & saving…"

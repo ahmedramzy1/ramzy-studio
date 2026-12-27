@@ -1,0 +1,161 @@
+/* The shapes of the Ramz parts, on the menus, bars, buttons and dialogs of the
+ * embedded editor. The website sets the --ion-* values. Each second value is
+ * what the editor used before, for a page that sets none. `html` is there so
+ * that these rules win over Mantine's own, whichever file loads first. */
+html .ramzy-menu-surface,
+html .mantine-Menu-dropdown,
+html .mantine-Popover-dropdown {
+  border: var(--ion-border-hairline, 1px) solid var(--ramzy-element-border);
+  border-radius: var(--ion-shape-surface, 8px);
+  background: var(--ramzy-element-surface);
+  color: var(--mantine-color-text);
+  box-shadow: var(--ramzy-element-shadow);
+}
+
+html .mantine-Menu-item {
+  min-height: var(--ion-control-sm, 0);
+  border-radius: var(--ion-shape-control, 8px);
+}
+
+html .mantine-Menu-item:where([data-hovered], :focus-visible, :hover):not([data-disabled]) {
+  background: var(--mantine-color-default-hover);
+}
+
+html .mantine-Button-root,
+html .mantine-ActionIcon-root {
+  border-radius: var(--ion-shape-control, var(--ramzy-radius-bordered));
+}
+
+html .mantine-Button-root {
+  font-weight: 500;
+}
+
+html .mantine-Tooltip-tooltip {
+  border-radius: var(--ion-radius-md, 8px);
+  background: var(--ion-bg-inverse, #1d1d1b);
+  color: var(--ion-text-inverse, #ffffff);
+}
+
+html .mantine-Modal-content {
+  border-radius: var(--ion-shape-surface, 8px);
+  box-shadow: var(--ion-elevation-3, var(--mantine-shadow-lg));
+}
+
+html .mantine-Modal-overlay {
+  background: var(--ion-scrim, rgba(0, 0, 0, 0.58));
+}
+
+html .mantine-Input-input:not([data-variant="unstyled"]) {
+  border-color: var(--ion-border-control, var(--mantine-color-default-border));
+  border-radius: var(--ion-shape-field-sm, 8px);
+}
+
+html [data-ramzy-element-toolbar] {
+  border-radius: var(--ion-shape-surface, 8px);
+}
+
+@media (pointer: coarse) {
+  html .mantine-Menu-item {
+    min-height: var(--ion-target-min, 44px);
+  }
+}
+
+html [role="option"].ramzy-menu-option {
+  padding: var(--ion-space-2, 4px);
+  border-radius: var(--ion-radius-lg, 4px);
+}
+
+/* Earlier versions. */
+.ramzy-history-scrim {
+  background: var(--ion-scrim, rgba(0, 0, 0, 0.58));
+}
+
+.ramzy-history {
+  border: var(--ion-border-hairline, 1px) solid var(--ramzy-element-border);
+  border-radius: var(--ion-shape-surface, 12px);
+  background: var(--ramzy-element-surface);
+  color: var(--mantine-color-text);
+  box-shadow: var(--ion-elevation-3, 0 24px 80px rgba(0, 0, 0, 0.32));
+}
+
+.ramzy-history-title {
+  font-family: var(--mantine-font-family-headings);
+  font-size: var(--ion-type-title-3, 20px);
+  font-weight: 300;
+  line-height: 1.3;
+}
+
+.ramzy-history-muted {
+  color: var(--mantine-color-dimmed);
+  font-size: var(--ion-type-small, 14px);
+}
+
+.ramzy-history-item {
+  display: block;
+  width: 100%;
+  padding: var(--ion-space-2, 8px) var(--ion-space-3, 12px);
+  border: var(--ion-border-hairline, 1px) solid transparent;
+  border-radius: var(--ion-radius-lg, 8px);
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.ramzy-history-item:hover,
+.ramzy-history-item[aria-current="true"] {
+  background: var(--mantine-color-default-hover);
+}
+
+.ramzy-history-item[aria-current="true"] {
+  border-color: var(--ion-border-control, var(--mantine-primary-color-filled));
+}
+
+.ramzy-history-button {
+  display: inline-flex;
+  align-items: center;
+  height: var(--ion-control-sm, 36px);
+  padding: 0 var(--ion-space-3, 12px);
+  border: var(--ion-border-hairline, 1px) solid var(--ion-border-control, var(--mantine-color-default-border));
+  border-radius: var(--ion-shape-control, 8px);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--ion-type-small, 14px);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ramzy-history-button:hover {
+  background: var(--mantine-color-default-hover);
+}
+
+.ramzy-history-button[data-primary] {
+  border-color: transparent;
+  background: var(--mantine-primary-color-filled);
+  color: var(--ion-on-signal, #ffffff);
+}
+
+.ramzy-history-button[data-primary]:hover {
+  background: var(--mantine-primary-color-filled-hover);
+}
+
+.ramzy-history-button[data-quiet] {
+  border-color: transparent;
+}
+
+.ramzy-history-button:disabled,
+.ramzy-history-item:disabled {
+  color: var(--ion-text-disabled, var(--mantine-color-dimmed));
+  cursor: not-allowed;
+}
+
+.ramzy-history-button:disabled:not([data-quiet]) {
+  border-color: transparent;
+  background: var(--ion-bg-sunken, var(--mantine-color-default-hover));
+}
+
+.ramzy-history :is(button):focus-visible {
+  outline: var(--ion-focus-width, 2px) solid var(--ramzy-element-focus);
+  outline-offset: var(--ion-focus-offset, 2px);
+}
